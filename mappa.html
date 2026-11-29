@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francesco Zini – Mappa dei locali</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js (CSS) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- La classe "page-map" fa occupare alla mappa tutta l'altezza disponibile -->
+<body class="page-map">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Francesco Zini</h1>
+        <p class="brand-desc">Dove ho mangiato: tocca un indicatore per vedere voto e dettagli.</p>
+      </div>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href="index.html">Classifica</a>
+        <a href="mappa.html" aria-current="page">Mappa interattiva</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="map-wrap">
+    <div id="mappa" role="application" aria-label="Mappa dei locali"></div>
+    <div id="messaggio" class="message" hidden></div>
+  </main>
+
+  <!-- Leaflet.js (JS) deve essere caricato prima di map.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

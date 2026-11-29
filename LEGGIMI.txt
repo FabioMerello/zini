@@ -1,0 +1,20 @@
+SITO FRANCESCO ZINI - istruzioni rapide
+
+PROVARLO SUL PC
+Il browser non permette di leggere data/locali.json aprendo index.html con un doppio clic.
+Dalla cartella del sito apri il terminale ed esegui:
+    python3 -m http.server 8000      (su Windows: py -m http.server 8000)
+poi visita http://localhost:8000
+(Alternativa: estensione "Live Server" di VS Code.)
+
+AGGIUNGERE UN LOCALE
+Apri data/locali.json e copia un blocco { ... } esistente, cambiando id (univoco), nome, citta,
+categoria, voto, prezzo, recensione, foto, lat, lng. Attenzione alle virgole tra i blocchi.
+Le coordinate si ricavano da OpenStreetMap: tasto destro sul punto > "Mostra indirizzo".
+
+FOTO
+Salva le foto in img/ e scrivi il percorso nel campo "foto" (es. "img/mio-locale.jpg").
+Se manca il file, il sito mostra img/placeholder.jpg. I locali di esempio sono fittizi.
+
+PUBBLICARE SU GITHUB PAGES
+Carica il contenuto della cartella in un repository, poi Settings > Pages > Deploy from a branch > main / (root).

@@ -1,0 +1,383 @@
+/* =========================================================
+   Francesco Zini – Classifica dei locali
+   Un unico foglio di stile per index.html e mappa.html.
+   Per cambiare l'aspetto del sito modifica le variabili :root.
+   ========================================================= */
+
+:root {
+  /* Colori */
+  --bg: #f3f5f1;          /* sfondo pagina */
+  --surface: #ffffff;     /* card e campi */
+  --ink: #16262b;         /* testo principale */
+  --muted: #5e6e70;       /* testo secondario */
+  --line: #dce3de;        /* bordi sottili */
+  --accent: #1f5c45;      /* verde basilico: link, focus, header */
+  --accent-ink: #ffffff;
+  --score: #f4b63f;       /* zafferano: badge del voto */
+  --score-ink: #3a2800;
+
+  /* Tipografia */
+  --font-ui: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Forme */
+  --radius-card: 18px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(22, 38, 43, .06), 0 10px 28px -12px rgba(22, 38, 43, .22);
+
+  --header-h: 0px; /* aggiornata dal layout mappa */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); }
+
+/* Focus visibile per chi usa la tastiera */
+:focus-visible {
+  outline: 3px solid var(--score);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem 1.25rem;
+}
+
+.brand-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-desc {
+  margin: .6rem 0 0;
+  max-width: 52ch;
+  opacity: .88;
+}
+
+.main-nav {
+  display: flex;
+  gap: .4rem;
+  padding: .3rem;
+  background: rgba(255, 255, 255, .12);
+  border-radius: 999px;
+}
+
+.main-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+
+.main-nav a:hover { background: rgba(255, 255, 255, .16); }
+
+.main-nav a[aria-current="page"] {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* ---------- Controlli ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; /* ricerca più larga */
+  gap: 1rem;
+  margin-block: 1.75rem 1rem;
+}
+
+.field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+
+.field label {
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: .7rem .9rem;
+  min-height: 46px;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(31, 92, 69, .2);
+}
+
+.count {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* ---------- Griglia e card ---------- */
+.grid {
+  display: grid;
+  /* Le card si adattano da sole: minimo 280px, poi si distribuiscono */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--line);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Posizione in classifica: è una vera sequenza, quindi il numero ha senso */
+.rank {
+  position: absolute;
+  left: .75rem;
+  top: .75rem;
+  min-width: 2.2rem;
+  padding: .15rem .6rem;
+  border-radius: 8px;
+  background: rgba(22, 38, 43, .82);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* Badge del voto in evidenza */
+.score {
+  position: absolute;
+  right: .75rem;
+  bottom: -1.4rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--score);
+  color: var(--score-ink);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  border: 4px solid var(--surface);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1.4rem 1.25rem 1.4rem;
+  flex: 1;
+}
+
+.card-title {
+  margin: 0;
+  padding-right: 4rem; /* spazio per il badge */
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.tag {
+  padding: .1rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.price { font-weight: 500; color: var(--ink); }
+
+.review {
+  margin: .4rem 0 0;
+  font-family: var(--font-text);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #2a3a3f;
+}
+
+/* ---------- Messaggi (nessun risultato / errori) ---------- */
+.message {
+  max-width: 60ch;
+  margin: 2rem auto 4rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  text-align: center;
+}
+
+.message button {
+  margin-top: .75rem;
+  font: inherit;
+  font-weight: 500;
+  padding: .6rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.message code {
+  background: var(--bg);
+  padding: .1rem .4rem;
+  border-radius: 6px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ---------- Pagina mappa ---------- */
+.page-map {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; /* altezza reale su mobile */
+}
+
+.map-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 320px;
+}
+
+#mappa { position: absolute; inset: 0; }
+
+.map-wrap .message {
+  position: absolute;
+  inset: 1rem 1rem auto 1rem;
+  z-index: 1000;
+  margin: 0 auto;
+}
+
+/* Marker personalizzato: cerchio con il voto */
+.marker-voto {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--score);
+  color: var(--score-ink);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: .95rem;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgba(22, 38, 43, .4);
+}
+
+/* Popup di Leaflet */
+.leaflet-popup-content-wrapper {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.leaflet-popup-content { margin: 0; width: 240px !important; font-family: var(--font-ui); }
+
+.popup-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--line); }
+
+.popup-body { padding: .8rem 1rem 1rem; }
+
+.popup-title { margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
+
+.popup-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: .4rem 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.popup-score {
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  background: var(--score);
+  color: var(--score-ink);
+  font-weight: 800;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .controls { grid-template-columns: 1fr 1fr; }
+  .field-search { grid-column: 1 / -1; }
+  .header-inner { align-items: flex-start; padding-block: 1.1rem; }
+  .main-nav { width: 100%; }
+  .main-nav a { flex: 1; text-align: center; }
+  .brand-desc { font-size: .95rem; }
+}
+
+@media (max-width: 420px) {
+  .controls { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

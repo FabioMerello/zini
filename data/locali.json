@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "nome": "Pizzeria Vesuvio Nuovo",
+    "citta": "Napoli",
+    "categoria": "Pizzeria",
+    "voto": 9.7,
+    "prezzo": "€",
+    "recensione": "Cornicione alto e leggero, pomodoro vivo e mozzarella che fila al punto giusto. La margherita è già un motivo sufficiente per prenotare il viaggio.",
+    "foto": "img/vesuvio-nuovo.jpg",
+    "lat": 40.8518,
+    "lng": 14.2681
+  },
+  {
+    "id": 2,
+    "nome": "Osteria del Naviglio",
+    "citta": "Milano",
+    "categoria": "Ristorante",
+    "voto": 9.4,
+    "prezzo": "€€€",
+    "recensione": "Cucina lombarda rivista con mano leggera. Il risotto allo zafferano con midollo è cremoso e preciso; servizio attento senza essere invadente.",
+    "foto": "img/osteria-naviglio.jpg",
+    "lat": 45.4506,
+    "lng": 9.1730
+  },
+  {
+    "id": 3,
+    "nome": "Bistrot del Lago",
+    "citta": "Como",
+    "categoria": "Bistrot",
+    "voto": 9.0,
+    "prezzo": "€€€",
+    "recensione": "Pesce di lago cucinato con rispetto e una terrazza che da sola vale la serata. Carta dei vini breve ma ben scelta.",
+    "foto": "img/bistrot-lago.jpg",
+    "lat": 45.8081,
+    "lng": 9.0852
+  },
+  {
+    "id": 4,
+    "nome": "Trattoria da Nonna Pina",
+    "citta": "Bologna",
+    "categoria": "Trattoria",
+    "voto": 8.9,
+    "prezzo": "€€",
+    "recensione": "Tagliatelle al ragù tirate a mano ogni mattina, porzioni generose e conto onesto. Atmosfera da pranzo della domenica.",
+    "foto": "img/nonna-pina.jpg",
+    "lat": 44.4949,
+    "lng": 11.3426
+  },
+  {
+    "id": 5,
+    "nome": "Sushi Hana",
+    "citta": "Torino",
+    "categoria": "Giapponese",
+    "voto": 8.2,
+    "prezzo": "€€€",
+    "recensione": "Pesce fresco e riso ben condito. Buoni i nigiri, meno convincenti i roll più elaborati. Locale curato e silenzioso.",
+    "foto": "img/sushi-hana.jpg",
+    "lat": 45.0703,
+    "lng": 7.6869
+  }
+]
