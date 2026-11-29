@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Francesco Zini – Mappa dei locali</title>
+  <!-- Applica subito il tema scelto, per evitare il lampo di colore all'apertura -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js e raggruppamento marker (CSS) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-map">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Francesco Zini</h1>
+        <p class="brand-desc">Dove ho mangiato: tocca un indicatore per vedere voto e dettagli.</p>
+      </div>
+      <div class="header-tools">
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html">Classifica</a>
+          <a href="mappa.html" aria-current="page">Mappa interattiva</a>
+        </nav>
+        <button id="tema" class="theme-toggle" type="button">Tema scuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="map-wrap">
+    <div id="mappa" role="application" aria-label="Mappa dei locali"></div>
+    <div id="messaggio" class="message" hidden></div>
+  </main>
+
+  <!-- Leaflet.js e markercluster devono essere caricati prima di map.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

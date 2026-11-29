@@ -1,0 +1,70 @@
+SITO FRANCESCO ZINI – GUIDA RAPIDA
+==================================
+
+1) PROVARLO SUL PC
+   Il doppio clic su index.html non basta (il browser blocca la lettura dei dati).
+   Dalla cartella del sito:   python3 -m http.server 8000     (Windows: py -m http.server 8000)
+   poi apri http://localhost:8000   (stop con Ctrl+C). Alternativa: estensione "Live Server" di VS Code.
+
+2) PUBBLICARE SU GITHUB PAGES
+   Carica tutto il contenuto della cartella in un repository (index.html nella radice, comprese le
+   cartelle nascoste .github e il file .gitignore).
+   Settings > Pages > Deploy from a branch > main / (root).
+
+3) COME SI AGGIORNANO I LOCALI (due modi, scegline uno)
+   A) A mano: modifica data/locali.json, poi esegui   python3 tools/genera.py
+   B) Con Google Sheets (consigliato con 100+ locali, si modifica anche da telefono):
+      - Crea un foglio Google e importa tools/modello-foglio.csv (File > Importa): le colonne sono già pronte.
+      - File > Condividi > Pubblica sul web > scegli il foglio e il formato "CSV" > Pubblica. Copia il link.
+      - Incolla il link in tools/impostazioni.json, campo "sheet_csv_url".
+      - Su GitHub: tab Actions > "Aggiorna il sito dal foglio" > Run workflow. Da quel momento
+        si aggiorna da solo ogni 6 ore. In locale basta eseguire python3 tools/genera.py.
+      ATTENZIONE: con il foglio attivo, data/locali.json viene riscritto dal foglio: modifica solo il foglio.
+   Cosa fa genera.py: aggiorna i dati, crea le pagine locale/, citta/, categoria/ (anteprime di
+   condivisione e Google), sitemap.xml, robots.txt e il file CNAME se hai un dominio.
+
+4) COLONNE / CAMPI DI OGNI LOCALE
+   Obbligatori: id (univoco), nome, citta, categoria, voto, prezzo (€, €€, €€€), recensione, foto, lat, lng
+   Facoltativi:
+     prezzo_medio        euro a persona (serve al filtro "Sotto i 20 €"; se manca si usa "€")
+     descrizione         testo lungo della scheda
+     data_visita         AAAA-MM-GG (serve al filtro "Visitati nel 2026")
+     youtube             ID o link del video su quel locale
+     maps_url            link Google Maps preciso (se vuoto si usano lat/lng)
+     voto_cibo, voto_servizio, voto_ambiente, voto_qualita_prezzo   (0-10, barre nella scheda)
+     galleria            foto extra separate da |   es. img/a.webp|img/b.webp
+     consigliati, da_evitare   piatti separati da |
+     telefono, sito, instagram (@nome o link), orari, prenota_url
+   Nel foglio i decimali possono avere la virgola (9,5). Nel JSON i campi facoltativi vanno
+   raggruppati come negli esempi (voti, piatti, contatti, galleria).
+   Le coordinate: OpenStreetMap, tasto destro sul punto > "Mostra indirizzo", oppure Google Maps.
+
+5) FOTO LEGGERE (WebP)
+   Metti gli originali in img/originali/ (restano sul tuo PC, non vengono caricati su GitHub), poi:
+       pip install pillow          (una volta sola)
+       python3 tools/ottimizza_foto.py
+   Crea img/<nome>.webp (grande) e img/thumb/<nome>.webp (miniatura, usata in classifica e mappa).
+   Nel campo "foto" scrivi img/<nome>.webp. Se la foto manca si vede img/placeholder.jpg.
+   La foto di Francesco è img/francesco.jpg (meglio verticale, 4:5).
+
+6) VIDEO IN HOME (data/video.json)
+   Per ogni video: "id" (o link intero), "titolo", "data". Vengono mostrati i primi 4.
+   "canale" è il link al canale YouTube.
+
+7) IMPOSTAZIONI (js/config.js)
+   perPagina (locali per volta), sogliaEconomico (euro), link social (Instagram, TikTok, YouTube),
+   goatcounter (statistiche di visita senza cookie: crea un sito gratuito su goatcounter.com e
+   scrivi il codice scelto).
+   Se NON esegui genera.py dopo aver aggiunto nuove città o categorie, imposta pagineStatiche: false.
+
+8) INDIRIZZO PUBBLICO E ANTEPRIME DI CONDIVISIONE
+   In tools/impostazioni.json scrivi "site_url" (es. https://nome.github.io/nome-repository) oppure
+   "dominio" (es. francescozini.it, poi collega il dominio in Settings > Pages), quindi riesegui
+   genera.py. Così WhatsApp/Instagram mostrano foto e titolo del locale e Google trova la sitemap.
+
+9) PRIVACY
+   I video YouTube (modalità "nocookie") e le mappe Google incorporate caricano contenuti di Google:
+   valuta di citarlo nell'informativa privacy. Le statistiche GoatCounter non usano cookie.
+   Leaflet e i font si caricano da internet: serve connessione anche in locale.
+
+NOTA: i locali di esempio sono fittizi, come i segnaposto dei video (data/video.json) e i link example.com.

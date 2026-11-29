@@ -1,0 +1,286 @@
+[
+  {
+    "id": 1,
+    "nome": "Pizzeria Vesuvio Nuovo",
+    "citta": "Napoli",
+    "categoria": "Pizzeria",
+    "voto": 9.7,
+    "prezzo": "€",
+    "recensione": "Cornicione alto e leggero, pomodoro vivo e mozzarella che fila al punto giusto. La margherita è già un motivo sufficiente per prenotare il viaggio.",
+    "foto": "img/vesuvio-nuovo.jpg",
+    "lat": 40.8518,
+    "lng": 14.2681,
+    "descrizione": "Una pizzeria di quartiere dove l'impasto matura per più di 48 ore. Si ordina poco, e quel poco è fatto benissimo: margherita, marinara e una fritta da non perdere. Si mangia in fretta e si esce contenti, con pochi euro in meno.",
+    "youtube": "",
+    "maps_url": "",
+    "prezzo_medio": 9,
+    "data_visita": "2026-11-02",
+    "voti": {
+      "cibo": 10,
+      "servizio": 9,
+      "ambiente": 8.5,
+      "qualita_prezzo": 10
+    },
+    "piatti": {
+      "consigliati": [
+        "Margherita",
+        "Marinara",
+        "Frittatina di pasta"
+      ],
+      "da_evitare": []
+    },
+    "galleria": [
+      "img/vesuvio-nuovo-2.jpg",
+      "img/vesuvio-nuovo-3.jpg"
+    ],
+    "contatti": {
+      "orari": "Lun-Sab 12:00-15:00 e 19:00-23:30",
+      "sito": "https://example.com"
+    },
+    "slug": "pizzeria-vesuvio-nuovo"
+  },
+  {
+    "id": 2,
+    "nome": "Osteria del Naviglio",
+    "citta": "Milano",
+    "categoria": "Ristorante",
+    "voto": 9.4,
+    "prezzo": "€€€",
+    "recensione": "Cucina lombarda rivista con mano leggera. Il risotto allo zafferano con midollo è cremoso e preciso; servizio attento senza essere invadente.",
+    "foto": "img/osteria-naviglio.jpg",
+    "lat": 45.4506,
+    "lng": 9.173,
+    "descrizione": "Sala raccolta sul Naviglio, menù che cambia con le stagioni e cucina lombarda alleggerita senza tradirla. Il risotto allo zafferano con midollo è il piatto da ordinare; i dolci sono all'altezza. Meglio prenotare nel fine settimana.",
+    "youtube": "",
+    "maps_url": "",
+    "prezzo_medio": 55,
+    "data_visita": "2026-10-18",
+    "voti": {
+      "cibo": 9.5,
+      "servizio": 9.5,
+      "ambiente": 9,
+      "qualita_prezzo": 8.5
+    },
+    "piatti": {
+      "consigliati": [
+        "Risotto allo zafferano con midollo",
+        "Cotoletta alla milanese"
+      ],
+      "da_evitare": []
+    },
+    "contatti": {
+      "orari": "Mar-Dom 12:30-15:00 e 19:30-23:00"
+    },
+    "slug": "osteria-del-naviglio"
+  },
+  {
+    "id": 3,
+    "nome": "Bistrot del Lago",
+    "citta": "Como",
+    "categoria": "Bistrot",
+    "voto": 9.0,
+    "prezzo": "€€€",
+    "recensione": "Pesce di lago cucinato con rispetto e una terrazza che da sola vale la serata. Carta dei vini breve ma ben scelta.",
+    "foto": "img/bistrot-lago.jpg",
+    "lat": 45.8081,
+    "lng": 9.0852,
+    "descrizione": "Affacciato sull'acqua, punta tutto su pesce di lago e verdure dell'orto vicino. Le portate sono curate ma mai pesanti. Al tramonto la terrazza è il posto migliore del locale.",
+    "youtube": "",
+    "maps_url": "",
+    "prezzo_medio": 60,
+    "data_visita": "2026-09-27",
+    "voti": {
+      "cibo": 9,
+      "servizio": 8.5,
+      "ambiente": 10,
+      "qualita_prezzo": 8
+    },
+    "piatti": {
+      "consigliati": [
+        "Missoltino",
+        "Pesce persico al burro e salvia"
+      ],
+      "da_evitare": []
+    },
+    "contatti": {
+      "orari": "Mer-Lun 12:00-14:30 e 19:00-22:30"
+    },
+    "slug": "bistrot-del-lago"
+  },
+  {
+    "id": 4,
+    "nome": "Trattoria da Nonna Pina",
+    "citta": "Bologna",
+    "categoria": "Trattoria",
+    "voto": 8.9,
+    "prezzo": "€€",
+    "recensione": "Tagliatelle al ragù tirate a mano ogni mattina, porzioni generose e conto onesto. Atmosfera da pranzo della domenica.",
+    "foto": "img/nonna-pina.jpg",
+    "lat": 44.4949,
+    "lng": 11.3426,
+    "descrizione": "Sfoglia tirata ogni mattina, ragù che cuoce per ore e porzioni che non lasciano fame. Il conto resta onesto anche con antipasto e dolce. Il locale è piccolo e si riempie presto: conviene arrivare in anticipo.",
+    "youtube": "",
+    "maps_url": "",
+    "prezzo_medio": 28,
+    "data_visita": "2026-08-14",
+    "voti": {
+      "cibo": 9.5,
+      "servizio": 8.5,
+      "ambiente": 8,
+      "qualita_prezzo": 9.5
+    },
+    "piatti": {
+      "consigliati": [
+        "Tagliatelle al ragù",
+        "Tortellini in brodo"
+      ],
+      "da_evitare": [
+        "Dolce al cucchiaio del giorno"
+      ]
+    },
+    "contatti": {
+      "orari": "Lun-Sab 12:00-14:30 e 19:30-22:30"
+    },
+    "slug": "trattoria-da-nonna-pina"
+  },
+  {
+    "id": 5,
+    "nome": "Sushi Hana",
+    "citta": "Torino",
+    "categoria": "Giapponese",
+    "voto": 8.2,
+    "prezzo": "€€€",
+    "recensione": "Pesce fresco e riso ben condito. Buoni i nigiri, meno convincenti i roll più elaborati. Locale curato e silenzioso.",
+    "foto": "img/sushi-hana.jpg",
+    "lat": 45.0703,
+    "lng": 7.6869,
+    "descrizione": "Ambiente minimale e silenzioso, banco con pesce fresco. I nigiri sono il punto forte, i roll più elaborati meno convincenti. Prezzi in linea con la qualità, un po' alti per le porzioni.",
+    "youtube": "",
+    "maps_url": "",
+    "prezzo_medio": 50,
+    "data_visita": "2025-12-06",
+    "voti": {
+      "cibo": 8.5,
+      "servizio": 8,
+      "ambiente": 8.5,
+      "qualita_prezzo": 7.5
+    },
+    "piatti": {
+      "consigliati": [
+        "Nigiri di tonno",
+        "Sashimi misto"
+      ],
+      "da_evitare": [
+        "Roll con salse elaborate"
+      ]
+    },
+    "contatti": {
+      "orari": "Mar-Dom 19:00-23:00",
+      "sito": "https://example.com"
+    },
+    "slug": "sushi-hana"
+  },
+  {
+    "id": 6,
+    "nome": "Pizzeria Il Fornaciaio",
+    "citta": "Napoli",
+    "categoria": "Pizzeria",
+    "voto": 9.2,
+    "prezzo": "€",
+    "prezzo_medio": 8,
+    "recensione": "Pizza al portafoglio e tavolini all'aperto: veloce, caldissima, memorabile. Il fritto è il punto forte.",
+    "foto": "img/fornaciaio.jpg",
+    "lat": 40.8522,
+    "lng": 14.2528,
+    "descrizione": "Un locale piccolo e sempre pieno. Si ordina al banco, si mangia in piedi o su tre tavoli in strada. Impasto leggero e fritti asciutti, il tutto con pochi euro.",
+    "youtube": "",
+    "maps_url": "",
+    "data_visita": "2026-11-12",
+    "voti": {
+      "cibo": 9.5,
+      "servizio": 8,
+      "ambiente": 7.5,
+      "qualita_prezzo": 10
+    },
+    "piatti": {
+      "consigliati": [
+        "Pizza a portafoglio",
+        "Montanara"
+      ],
+      "da_evitare": []
+    },
+    "contatti": {
+      "orari": "Lun-Dom 11:30-23:30"
+    },
+    "slug": "pizzeria-il-fornaciaio"
+  },
+  {
+    "id": 7,
+    "nome": "Il Tinello",
+    "citta": "Milano",
+    "categoria": "Trattoria",
+    "voto": 8.6,
+    "prezzo": "€€",
+    "prezzo_medio": 32,
+    "recensione": "Cucina casalinga senza fronzoli, buon rapporto qualità prezzo. Da provare il brasato con polenta.",
+    "foto": "img/tinello.jpg",
+    "lat": 45.4642,
+    "lng": 9.19,
+    "descrizione": "Trattoria di quartiere con pochi tavoli e una cucina che cambia ogni giorno. Servizio rapido, porzioni giuste e una lista dei vini onesta.",
+    "youtube": "",
+    "maps_url": "",
+    "data_visita": "2026-10-03",
+    "voti": {
+      "cibo": 8.5,
+      "servizio": 9,
+      "ambiente": 8,
+      "qualita_prezzo": 9
+    },
+    "piatti": {
+      "consigliati": [
+        "Brasato con polenta",
+        "Minestrone"
+      ],
+      "da_evitare": []
+    },
+    "contatti": {
+      "orari": "Lun-Ven 12:00-14:30 e 19:30-22:00"
+    },
+    "slug": "il-tinello"
+  },
+  {
+    "id": 8,
+    "nome": "Burger Lab",
+    "citta": "Roma",
+    "categoria": "Hamburgeria",
+    "voto": 7.8,
+    "prezzo": "€€",
+    "prezzo_medio": 18,
+    "recensione": "Panini ben fatti e carne cotta come richiesto. Le patatine sono nella media, il locale è rumoroso.",
+    "foto": "img/burger-lab.jpg",
+    "lat": 41.9028,
+    "lng": 12.4964,
+    "descrizione": "Hamburgeria dal design moderno con menu corto. Il burger della casa è il migliore; meglio evitare i panini con troppi ingredienti.",
+    "youtube": "",
+    "maps_url": "",
+    "data_visita": "2026-07-21",
+    "voti": {
+      "cibo": 8,
+      "servizio": 7.5,
+      "ambiente": 7,
+      "qualita_prezzo": 8
+    },
+    "piatti": {
+      "consigliati": [
+        "Burger della casa"
+      ],
+      "da_evitare": [
+        "Panino vegetariano"
+      ]
+    },
+    "contatti": {
+      "orari": "Lun-Dom 12:00-23:00"
+    },
+    "slug": "burger-lab"
+  }
+]

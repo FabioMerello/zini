@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="../">
+  <meta name="description" content="1 locale recensiti da Francesco Zini, in ordine di voto. Il migliore: Bistrot del Lago (9).">
+  <meta property="og:title" content="Locali a Como | Francesco Zini">
+  <meta property="og:description" content="1 locale recensiti da Francesco Zini, in ordine di voto. Il migliore: Bistrot del Lago (9).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Francesco Zini">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>window.PAGE = {"preset": {"citta": "Como"}, "lock": "citta", "titolo": "Locali a Como"};</script>
+  <title>Locali a Como | Francesco Zini</title>
+  <!-- Applica subito il tema scelto, per evitare il lampo di colore all'apertura -->
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Modello usato da tools/genera.py per le pagine citta/ e categoria/.
+       Aperto direttamente funziona con filtri nell'indirizzo, es. elenco.html?citta=Napoli -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Francesco Zini</h1>
+        <p class="brand-desc">Tutti i locali, i ristoranti e le pizzerie che ho provato, con un voto e una recensione sincera.</p>
+      </div>
+      <div class="header-tools">
+        <nav class="main-nav" aria-label="Navigazione principale">
+          <a href="index.html" aria-current="page">Classifica</a>
+          <a href="mappa.html">Mappa interattiva</a>
+        </nav>
+        <button id="tema" class="theme-toggle" type="button">Tema scuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container list-wrap">
+    <p><a class="text-link" href="index.html">← Torna alla classifica completa</a></p>
+    <h2 id="titolo-elenco" class="section-title section-title-main">Locali a Como</h2>
+
+    <section class="controls" aria-label="Ricerca e filtri">
+      <div class="field field-search">
+        <label for="ricerca">Cerca</label>
+        <input id="ricerca" type="search" placeholder="Nome, città o categoria" autocomplete="off">
+      </div>
+      <div class="field" id="campo-categoria">
+        <label for="categoria">Categoria</label>
+        <select id="categoria"><option value="tutte">Tutte</option></select>
+      </div>
+      <div class="field" id="campo-citta">
+        <label for="citta">Città</label>
+        <select id="citta"><option value="tutte">Tutte</option></select>
+      </div>
+      <div class="field">
+        <label for="prezzo">Prezzo</label>
+        <select id="prezzo"><option value="tutti">Tutti</option></select>
+      </div>
+      <div class="field">
+        <label for="minimo">Voto minimo</label>
+        <select id="minimo">
+          <option value="0">Qualsiasi</option>
+          <option value="7">7 o più</option>
+          <option value="8">8 o più</option>
+          <option value="9">9 o più</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ordinamento">Ordina per</label>
+        <select id="ordinamento">
+          <option value="voto-desc">Voto dal più alto</option>
+          <option value="voto-asc">Voto dal più basso</option>
+          <option value="nome-asc">Nome A-Z</option>
+          <option value="nome-desc">Nome Z-A</option>
+          <option value="citta-asc">Città A-Z</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="chips" role="group" aria-label="Filtri rapidi">
+      <button type="button" class="chip" data-rapida="top10" aria-pressed="false">Top 10</button>
+      <button type="button" class="chip" data-rapida="anno" aria-pressed="false">Visitati quest'anno</button>
+      <button type="button" class="chip" data-rapida="economici" aria-pressed="false">Economici</button>
+    </div>
+
+    <div class="toolbar">
+      <p id="conteggio" class="count" aria-live="polite"></p>
+      <div class="toolbar-actions">
+        <button id="azzera" class="link-button" type="button">Azzera filtri</button>
+        <button id="condividi" class="link-button" type="button">Condividi</button>
+      </div>
+    </div>
+
+    <section id="griglia" class="grid" aria-label="Elenco dei locali"></section>
+    <div class="more"><button id="altri" class="button" type="button" hidden>Mostra altri</button></div>
+    <div id="messaggio" class="message" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="anno"></span> Francesco Zini · Voti e recensioni personali</span>
+      <ul id="social" class="social"></ul>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
