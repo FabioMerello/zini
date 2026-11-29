@@ -1,9 +1,0 @@
-{
-  "canale": "https://www.youtube.com/",
-  "video": [
-    { "id": "INSERISCI_ID_VIDEO_1", "titolo": "Titolo del video più recente", "data": "2026-11-20" },
-    { "id": "INSERISCI_ID_VIDEO_2", "titolo": "Titolo del secondo video", "data": "2026-11-10" },
-    { "id": "INSERISCI_ID_VIDEO_3", "titolo": "Titolo del terzo video", "data": "2026-10-28" },
-    { "id": "INSERISCI_ID_VIDEO_4", "titolo": "Titolo del quarto video", "data": "2026-10-15" }
-  ]
-}
